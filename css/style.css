@@ -139,11 +139,12 @@ html{scroll-behavior:smooth}
 
 /* temple picture at the end */
 .scene{position:relative;height:clamp(270px,74vw,560px);margin:26px -20px 0}
-.scene::before{content:"";position:absolute;inset:auto 0 0;height:11%;background:linear-gradient(#dcc08a,#c9a566)}
+.scene::before{content:"";position:absolute;inset:auto 0 0;height:13.4%;background:linear-gradient(#dcc08a,#c9a566)}   /* ground: its top edge meets the foot of the temple wall */
 .scene img{position:absolute;bottom:5%}
 .temple{left:50%;height:88%;translate:-50% 0}
 .palm{height:78%;transform-origin:42% 100%;animation:sway 5.5s ease-in-out infinite alternate}
 .p1{left:max(-6%,calc(50% - 620px))}.p2{right:max(-6%,calc(50% - 620px));scale:-1 1;animation-delay:-2s;animation-duration:6.4s}
+.scene .p1,.scene .p2{bottom:12.8%;height:71%}   /* these two stand behind the wall */
 .p3,.p4{display:none}
 @keyframes sway{from{transform:rotate(-1.8deg) skewX(-1deg)}to{transform:rotate(2.2deg) skewX(1.6deg)}}
 
