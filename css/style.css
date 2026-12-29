@@ -43,8 +43,8 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-variant-
 .seal::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 34px 10px rgba(214,160,60,.6);animation:glow 2.6s ease-in-out infinite;will-change:opacity}
 .seal i{position:absolute;inset:-1%;border:1.5px solid var(--gold);border-radius:50%;opacity:0;animation:ring 3.2s ease-out infinite}
 .seal i+i{animation-delay:1.6s}
-.seal svg{width:12%;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
-.seal b{font:italic 700 calc(var(--d) * .25)/1.15 "Playfair Display",Georgia,serif}
+.seal img{height:calc(var(--d) * .3);width:auto;filter:drop-shadow(0 2px 3px rgba(90,50,10,.35))}
+.seal b{font:italic 700 calc(var(--d) * .2)/1.15 "Playfair Display",Georgia,serif}
 .seal b span{margin:0 .04em;font-size:.86em;color:var(--gold)}
 .seal hr{width:32%;height:2px;margin:calc(var(--d) * .025) 0 calc(var(--d) * .05);border:0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .seal em{margin-right:-.16em;font:700 max(11px,calc(var(--d) * .062))/1.2 Montserrat,sans-serif;letter-spacing:.16em;color:#85560f;animation:blink 2s ease-in-out infinite}
@@ -58,9 +58,29 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-variant-
 /* Names. --u scales all the text together */
 .names{--u:min(1.1cqw,.6cqh);position:absolute;inset:0 0 auto;padding-top:4cqh;text-align:center;pointer-events:none;
   text-shadow:0 1px 0 rgba(255,255,255,.7),0 0 18px rgba(255,255,255,.8)}
-.names>*{margin:0;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
-.named .names>*{opacity:1;transform:none}
-.named .names h1{transition-delay:.35s}
+.names{--en:4.9s}   /* seconds after the first pen stroke at which English takes over */
+.names>*{margin:0;position:relative}
+.names b{font:inherit}
+.names .line{display:block;position:relative}
+.names .en{display:block;clip-path:inset(-20% 105% -25% -5%)}
+.names h1 span{opacity:0}
+.named .names .en{clip-path:inset(-20% -5% -25% -5%);transition:clip-path 1.1s cubic-bezier(.5,.1,.3,1) var(--en)}
+.named .names h1 .line~.line .en{transition-delay:calc(var(--en) + .45s)}
+.named .names h1 span{opacity:1;transition:opacity .5s 2.1s}
+/* Malayalam: pen strokes uncover the real letters */
+.ml{position:absolute;left:50%;top:50%;width:calc(var(--u) * var(--w));height:auto;overflow:visible;transform:translate(-50%,-50%);fill:var(--brown)}
+.ml g{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.ml g path{opacity:0;stroke-dasharray:1 2;stroke-dashoffset:1}
+.named .ml g path{animation:pen var(--t) linear var(--a) forwards}
+.ml rect{opacity:0}
+.named .ml rect{animation:arrive .25s var(--a) forwards}
+.names p .ml{opacity:0}
+.named .names p .ml{animation:arrive .8s ease-out,leave .55s calc(var(--en) - .3s) forwards;animation-fill-mode:forwards}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes leave{from{opacity:1}to{opacity:0}}
+.named h1 .ml{opacity:0;transition:opacity .55s calc(var(--en) - .3s)}
+.named h1 .line~.line .ml{transition-delay:calc(var(--en) + .5s)}
+@keyframes pen{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
 .names p{font-weight:700;margin-right:-.3em;font-size:max(11px,calc(var(--u) * 3));letter-spacing:.3em}
 .names h1{font-size:calc(var(--u) * 14.8);line-height:1.08}
 .names h1 span{display:block;font-size:.56em;line-height:1.05;color:var(--gold)}
