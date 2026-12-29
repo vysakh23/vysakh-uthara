@@ -88,12 +88,12 @@
     if (next === size) return;
     size = next;
     const ended = body.classList.contains('done');
-    still.src = `assets/${ended ? 'end' : 'start'}-${size}.jpg`;
+    still.src = `assets/${ended ? 'end' : 'start'}-${size}.jpg?v=6`;
     still.classList.remove('off');
     film.removeAttribute('src');
     // Sharp (high-resolution) screens get the 2560x1440 film
     const sharp = next === 'desktop' && innerHeight * devicePixelRatio > 1100;
-    loadFilm(next, `assets/intro-${next}${sharp ? '-hd' : ''}.mp4`);
+    loadFilm(next, `assets/intro-${next}${sharp ? '-hd' : ''}.mp4?v=6`);
   }
 
   // Download the whole film before the tap, so it plays without stopping
@@ -124,7 +124,7 @@
   function skip() {
     body.classList.add('open');
     music.begin();
-    still.src = `assets/end-${size}.jpg`;
+    still.src = `assets/end-${size}.jpg?v=6`;
     still.classList.remove('off');
     finish();
   }
