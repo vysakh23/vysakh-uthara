@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vysakh & Uthara</title>
+<meta name="claude:search" content="Wedding invitation home page for Vysakh and Uthara. A gold V&U circle floats in the sky above an illustrated Kerala temple; tapping it plays a short film with music in which the temple doors open and the couple's names appear inside. Scrolling down shows Meet the Couple on a sand background, with swinging brass temple lamps, the groom's and bride's parents and family homes, a blessing and a picture of the temple. Next, a small gold circle opens into a card with the wedding date and a live countdown. Last come three wedding events with times, places and a View Location button that opens the map. It closes with a thank you beside the temple at sunset.">
+<meta name="description" content="The wedding of Vysakh & Uthara">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="closed">
+
+<!-- ========== HOME ==========
+     1. Closed temple + V&U circle   2. Tap: film plays   3. Names appear -->
+<header class="home" id="home">
+
+  <!-- Laptop or phone film is chosen in js/script.js -->
+  <video id="film" playsinline preload="auto" aria-label="The temple doors open and the view moves inside to a lamp-lit hall"></video>
+  <img id="still" src="assets/start-mobile.jpg" alt="">
+
+  <button class="seal" id="open" type="button" aria-label="V and U. Tap to open the invitation">
+    <i></i><i></i>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>
+    <b>V<span>&amp;</span>U</b>
+    <hr>
+    <em>TAP TO OPEN</em>
+  </button>
+
+  <div class="names">
+    <p>THE WEDDING OF</p>
+    <h1>Vysakh<span>&amp;</span>Uthara</h1>
+  </div>
+
+  <a class="down" href="#couple">
+    <span>SCROLL DOWN</span>
+    <i class="mouse" aria-hidden="true"></i>
+  </a>
+</header>
+
+<main id="content">
+
+<!-- ========== MEET THE COUPLE ========== -->
+<section class="couple" id="couple">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="kolam"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="-66" y="-66" width="132" height="132" transform="rotate(0)"/><rect x="-66" y="-66" width="132" height="132" transform="rotate(22.5)"/><rect x="-66" y="-66" width="132" height="132" transform="rotate(45)"/><rect x="-66" y="-66" width="132" height="132" transform="rotate(67.5)"/><rect x="-46" y="-46" width="92" height="92" transform="rotate(0)"/><rect x="-46" y="-46" width="92" height="92" transform="rotate(45)"/><rect x="-28" y="-28" width="56" height="56" transform="rotate(0)"/><rect x="-28" y="-28" width="56" height="56" transform="rotate(30)"/><rect x="-28" y="-28" width="56" height="56" transform="rotate(60)"/><circle r="96"/><circle r="66"/><circle r="40"/><circle r="17"/></g><g fill="currentColor"><circle cx="80.4" cy="16.0" r="3"/><circle cx="68.2" cy="45.6" r="3"/><circle cx="45.6" cy="68.2" r="3"/><circle cx="16.0" cy="80.4" r="3"/><circle cx="-16.0" cy="80.4" r="3"/><circle cx="-45.6" cy="68.2" r="3"/><circle cx="-68.2" cy="45.6" r="3"/><circle cx="-80.4" cy="16.0" r="3"/><circle cx="-80.4" cy="-16.0" r="3"/><circle cx="-68.2" cy="-45.6" r="3"/><circle cx="-45.6" cy="-68.2" r="3"/><circle cx="-16.0" cy="-80.4" r="3"/><circle cx="16.0" cy="-80.4" r="3"/><circle cx="45.6" cy="-68.2" r="3"/><circle cx="68.2" cy="-45.6" r="3"/><circle cx="80.4" cy="-16.0" r="3"/><circle cx="49.0" cy="20.3" r="2.6"/><circle cx="20.3" cy="49.0" r="2.6"/><circle cx="-20.3" cy="49.0" r="2.6"/><circle cx="-49.0" cy="20.3" r="2.6"/><circle cx="-49.0" cy="-20.3" r="2.6"/><circle cx="-20.3" cy="-49.0" r="2.6"/><circle cx="20.3" cy="-49.0" r="2.6"/><circle cx="49.0" cy="-20.3" r="2.6"/><circle cx="28.0" cy="0.0" r="2"/><circle cx="14.0" cy="24.2" r="2"/><circle cx="-14.0" cy="24.2" r="2"/><circle cx="-28.0" cy="0.0" r="2"/><circle cx="-14.0" cy="-24.2" r="2"/><circle cx="14.0" cy="-24.2" r="2"/><circle r="6"/></g></g>
+  </defs></svg>
+  <div class="lamp left" aria-hidden="true"><div class="swing"><b></b><img src="assets/lamp.webp" alt=""><img class="flame" src="assets/flame.webp" alt="" style="left:50%;top:77.4%;--s:1.12;--t:0.90s"><img class="flame" src="assets/flame.webp" alt="" style="left:9.74%;top:74.64%;--s:1;--t:1.07s"><img class="flame" src="assets/flame.webp" alt="" style="left:25.11%;top:69.73%;--s:0.82;--t:1.24s"><img class="flame" src="assets/flame.webp" alt="" style="left:74.88%;top:69.73%;--s:0.82;--t:1.41s"><img class="flame" src="assets/flame.webp" alt="" style="left:90.26%;top:74.64%;--s:1;--t:1.58s"></div></div>
+  <div class="lamp right" aria-hidden="true"><div class="swing"><b></b><img src="assets/lamp.webp" alt=""><img class="flame" src="assets/flame.webp" alt="" style="left:50%;top:77.4%;--s:1.12;--t:0.90s"><img class="flame" src="assets/flame.webp" alt="" style="left:9.74%;top:74.64%;--s:1;--t:1.07s"><img class="flame" src="assets/flame.webp" alt="" style="left:25.11%;top:69.73%;--s:0.82;--t:1.24s"><img class="flame" src="assets/flame.webp" alt="" style="left:74.88%;top:69.73%;--s:0.82;--t:1.41s"><img class="flame" src="assets/flame.webp" alt="" style="left:90.26%;top:74.64%;--s:1;--t:1.58s"></div></div>
+
+  <header>
+    <p class="tag">BEGINNING OF FOREVER</p>
+    <h2>Meet the Couple</h2>
+  </header>
+
+  <div class="pair">
+    <article class="card groom">
+      <svg class="kolam" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#kolam"/></svg>
+      <p class="tag">THE GROOM</p>
+      <h3>Vysakh</h3>
+      <p class="wish">With divine blessings…</p>
+      <div class="family">
+        <p>S/o Mrs. Rekha Vinod<br>&amp; Mr. Vinodkumar E.M.</p>
+        <address>Vysakham,<br>Chaithanya Nagar 8, West,<br>Thripunithura P.O.</address>
+      </div>
+    </article>
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.300 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700c0 6.100-8.500 11.300-8.500 11.300z"/></svg>
+    <article class="card bride">
+      <svg class="kolam" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#kolam"/></svg>
+      <p class="tag">THE BRIDE</p>
+      <h3>Uthara</h3>
+      <p class="wish">In the presence of love…</p>
+      <div class="family">
+        <p>D/o Mrs. Asha Saji<br>&amp; Mr. Saji D.</p>
+        <address>Pulicharavayalil House,<br>Mulavukad P.O.,<br>Ernakulam</address>
+      </div>
+    </article>
+  </div>
+
+  <div class="bless">
+    <p class="quote">With the blessings of Sree Poornathrayeesa, two hearts begin one journey.</p>
+    <p class="tag">WITH BEST COMPLIMENTS FROM BOTH FAMILIES</p>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <img class="palm p1" src="assets/palm.webp" alt=""><img class="palm p2" src="assets/palm.webp" alt="">
+    <img class="temple" src="assets/temple.webp" alt="">
+    <img class="palm p3" src="assets/palm.webp" alt=""><img class="palm p4" src="assets/palm.webp" alt="">
+  </div>
+</section>
+
+<!-- ========== COUNTDOWN ==========
+     Wedding date and time are set at the top of js/script.js -->
+<section class="count" id="countdown">
+  <img class="couplepic wide" src="assets/pair_wide.webp" alt=""><img class="couplepic tall" src="assets/pair_tall.webp" alt="">
+
+  <header>
+    <p class="tag">JOIN THE CELEBRATION</p>
+    <h2>Counting Down the Days</h2>
+    <p class="hint" id="hint" aria-live="polite">Tap the circle to see our date</p>
+  </header>
+
+  <div class="datebox" id="datebox">
+    <div class="datecard" id="datecard" inert>
+      <p class="tag">OUR WEDDING DATE</p>
+      <p class="date">Sunday, <span>7th February 2027</span></p>
+      <div class="clock" id="clock" role="timer">
+        <div><b id="cd">0</b>DAYS</div><div><b id="ch">0</b>HOURS</div><div><b id="cm">0</b>MINUTES</div><div><b id="cs">0</b>SECONDS</div>
+      </div>
+      <p class="today" id="today" hidden>Today is the day!</p>
+    </div>
+    <button class="coin" id="coin" type="button" aria-label="Tap to see the wedding date"><b>V<span>&amp;</span>U</b><em>TAP HERE</em></button>
+  </div>
+</section>
+
+<!-- ========== EVENTS AND MAPS ========== -->
+<section class="events" id="events">
+  <div class="veil" aria-hidden="true"><img class="wide" src="assets/glow_wide.webp" alt=""><img class="tall" src="assets/glow_tall.webp" alt=""></div>
+  <header>
+    <p class="tag">JOIN US AT</p>
+    <h2>Wedding Events</h2>
+  </header>
+  <div class="trio">
+    <article class="event">
+      <div class="photo"><img src="assets/event_temple.webp" alt="Illustration of the Sree Poornathrayeesa Temple"></div>
+      <div class="info">
+        <h3>Thalikettu Muhurtham</h3>
+        <p class="when">Sunday, 7th February 2027<b>8:00 AM – 8:45 AM</b></p>
+        <p class="place">Sree Poornathrayeesa Temple</p>
+        <address>Tripunithura</address>
+      </div>
+      <a class="view" target="_blank" rel="noopener" aria-label="View location of Sree Poornathrayeesa Temple on the map"
+         href="https://maps.app.goo.gl/oEs1tpxcWb68GC3BA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-12a7 7 0 0 1 14 0c0 5.700-7 12-7 12z"/><circle cx="12" cy="9.500" r="2.600"/></svg>View Location</a>
+    </article>
+    <article class="event">
+      <div class="photo"><img src="assets/event_mandap.webp" alt="Wedding mandapam with golden pillars, red and white flowers and brass lamps"></div>
+      <div class="info">
+        <h3>Wedding Ceremony</h3>
+        <p class="when">Sunday, 7th February 2027<b>10:20 AM – 10:45 AM</b></p>
+        <p class="place">Pushpanjali Auditorium</p>
+        <address>Choorakkad, Tripunithura</address>
+      </div>
+      <a class="view" target="_blank" rel="noopener" aria-label="View location of Pushpanjali Auditorium on the map"
+         href="https://maps.app.goo.gl/W8JihY5VSL24ZVc89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-12a7 7 0 0 1 14 0c0 5.700-7 12-7 12z"/><circle cx="12" cy="9.500" r="2.600"/></svg>View Location</a>
+    </article>
+    <article class="event">
+      <div class="photo"><img src="assets/event_stage.webp" alt="Reception stage at sunset with cream drapes, red roses, white lilies and candles"></div>
+      <div class="info">
+        <h3>Wedding Reception</h3>
+        <p class="when">Sunday, 7th February 2027<b>6:00 PM – 9:30 PM</b></p>
+        <p class="place">SDKYKKM Auditorium</p>
+        <address>Eroor West P.O., Tripunithura, Ernakulam<br>(near Sri Pottayil Temple)</address>
+      </div>
+      <a class="view" target="_blank" rel="noopener" aria-label="View location of SDKYKKM Auditorium on the map"
+         href="https://maps.app.goo.gl/iSwuvzBv266akaEv6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-12a7 7 0 0 1 14 0c0 5.700-7 12-7 12z"/><circle cx="12" cy="9.500" r="2.600"/></svg>View Location</a>
+    </article>
+  </div>
+</section>
+
+<!-- ========== THANK YOU ========== -->
+<section class="end" id="thanks">
+  <img class="dusk wide" src="assets/sunset_wide.webp" alt=""><img class="dusk tall" src="assets/sunset_tall.webp" alt="">
+  <i class="shine"></i>
+  <div class="bye">
+    <p class="tag">WITH GRATITUDE</p>
+    <h2>Thank You</h2>
+    <p class="us">Vysakh <span>&amp;</span> Uthara</p>
+    <p class="note">Your presence and blessings are our greatest gift.</p>
+  </div>
+</section>
+
+<!-- Add your next sections here -->
+
+</main>
+
+<!-- Music on / off -->
+<button class="music" id="music" type="button" aria-label="Turn music off"><i></i><i></i><i></i><i></i></button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
