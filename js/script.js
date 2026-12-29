@@ -218,12 +218,11 @@
   }
   swingLamps(couple);
 
-  /* ---------- Countdown: tap the circle, see the date ---------- */
+  /* ---------- Countdown: the date card opens when the guest reaches it ---------- */
   const $ = id => document.getElementById(id);
-  const count = $('countdown'), box = $('datebox'), hint = $('hint');
+  const count = $('countdown'), box = $('datebox');
   add(count.querySelector('.tag'), 'r', .1);
   add(count.querySelector('h2'), 'write', .3);
-  add(hint, 'r', .9);
   add(box, 'r', .3);
   seen.observe(count.querySelector('header')); seen.observe(box);
 
@@ -239,10 +238,7 @@
     }
   }
 
-  $('coin').addEventListener('click', () => {
-    box.classList.add('shown'); $('datecard').inert = false;
-    hint.classList.add('gone'); goldDust();
-  });
+  new IntersectionObserver(([x], o) => { if (x.isIntersecting) { goldDust(); o.disconnect(); } }, { threshold: .5 }).observe(box);
 
   // The clock
   const put = (id, n) => { const b = $(id); if (b.textContent !== String(n)) { b.textContent = n; b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); } };
