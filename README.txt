@@ -13,5 +13,6 @@ Scrolling is locked until the film ends.
 To run your own code after the film:
   document.addEventListener('invitation-open', () => { ... });
 
-Music: assets/song.mp3 starts with the film and repeats. In js/script.js, SONG_FROM is the
-second where it starts, and LOUD / SOFT are its volumes. The round button turns it off and on.
+Music: assets/song.m4a starts with the film and repeats. It is assets/song.mp3 (the original, kept for editing) rearranged
+to begin at 88.22 seconds, so phones do not have to jump inside the song. In js/script.js, LOUD / SOFT are its volumes.
+The round button turns it off and on.

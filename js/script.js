@@ -1,8 +1,9 @@
 (() => {
   const WEDDING = new Date('2027-02-07T08:00:00+05:30');   // countdown ends here (8 AM, India time)
   const NAMES_AT = 5.95;  // second of the film at which the names appear (on a beat of the song)
-  const SONG = 'assets/song.mp3';
-  const SONG_FROM = 88.22;  // the song starts here: a short solo voice, then the drums enter as the doors stand open
+  // The file already begins at the right moment (1:28 of song.mp3: a short solo voice, then the drums enter
+  // as the doors stand open), so phones never have to jump inside it
+  const SONG = 'assets/song.m4a';
 
   const body = document.body;
   const film = document.getElementById('film');
@@ -17,26 +18,42 @@
     const el = new Audio(), button = document.getElementById('music');
     el.loop = true; el.preload = 'auto';
     let on = false, begun = 0, target = LOUD, vol = 0, last = 0, ramping = false;
+    let ready = false;                      // the player has the song
+    const stop = new AbortController();
     let ctx, gain, buffer, node;            // second player, used where <audio> is blocked
 
-    const bytes = getSong();
-    bytes.then(b => { if (!el.src) el.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); })
-         .catch(() => { if (!el.src) el.src = SONG; });
-    el.addEventListener('loadedmetadata', () => { if (!begun) el.currentTime = SONG_FROM; });
+    // Normally the whole song is in memory before the tap, so a weak signal cannot stop it.
+    // Tapped before that: play it while it downloads
+    const saved = getSong(stop.signal).then(b => use(URL.createObjectURL(new Blob([b], { type: 'audio/mp4' })))).catch(() => use(SONG));
+    function use(url) { if (!ready) { ready = true; el.src = url; } }
+    const elapsed = () => (performance.now() - begun) / 1000;
     el.addEventListener('error', useSecond, { once: true });
 
     async function useSecond() {
+      if (ctx) return;
       try {
         ctx = new AudioContext(); gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
-        buffer = await ctx.decodeAudioData((await bytes).slice(0));
+        buffer = await ctx.decodeAudioData(await getSong());
         if (begun) startSecond();
       } catch { ctx = null; }
     }
     function startSecond() {
       if (node || !buffer) return;
       node = ctx.createBufferSource(); node.buffer = buffer; node.loop = true; node.connect(gain);
-      node.start(0, (SONG_FROM + (performance.now() - begun) / 1000) % buffer.duration);
+      node.start(0, elapsed() % buffer.duration);
     }
+
+    // Every second: if the phone stopped the song (a call, a notification, another app), carry on from the same place
+    let seen = -1, still = 0;
+    function revive() {
+      if (!on || !begun || document.hidden) { still = 0; return; }
+      if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => {}); return; }
+      if (el.paused) { el.play().catch(() => {}); return; }
+      still = el.currentTime === seen && el.readyState > 2 ? still + 1 : 0; seen = el.currentTime;
+      if (still >= 2) { still = 0; el.pause(); el.currentTime = seen; el.play().catch(() => {}); }
+    }
+    setInterval(revive, 1000);
+    addEventListener('touchend', revive, { passive: true });   // some phones only allow it from a touch
     function fade(now) {
       if (!ramping) return;
       const step = Math.max(0, Math.min(.1, (now - last) / 1000)); last = now;   // a frame may be stamped slightly early
@@ -51,7 +68,7 @@
     async function play() {
       on = true; show();
       if (ctx) { ctx.resume(); startSecond(); }
-      else try { await el.play(); } catch { if (!ctx) { on = false; show(); } }
+      else try { await el.play(); } catch (e) { if (!ctx && e.name === 'NotAllowedError') { on = false; show(); } }
       ramp();
     }
     function pause() { on = false; show(); if (ctx) ctx.suspend(); else el.pause(); }
@@ -62,22 +79,22 @@
       if (document.hidden) { if ((resume = on)) pause(); } else if (resume) { resume = false; play(); }
     });
     return {
+      saved,
       unlock() {                            // inside the tap: phones allow sound only from here
         if (ctx) return void ctx.resume();
-        if (!el.src) el.src = SONG;
+        if (!ready) { use(SONG); stop.abort(); }
         el.volume = 0; el.play().catch(() => {}); el.pause();
       },
       begin() {
         if (begun) return;
         begun = performance.now();
-        if (!ctx && Math.abs(el.currentTime - SONG_FROM) > .08) el.currentTime = SONG_FROM;
         play();
       },
       loud(yes) { target = yes ? LOUD : SOFT; ramp(); }
     };
   })();
-  async function getSong() {
-    const reply = await fetch(SONG);
+  async function getSong(signal) {
+    const reply = await fetch(SONG, { priority: 'high', signal });
     if (!reply.ok) throw new Error(SONG);
     return reply.arrayBuffer();
   }
@@ -96,23 +113,30 @@
     loadFilm(next, `assets/intro-${next}${sharp ? '-hd' : ''}.mp4?v=6`);
   }
 
-  // Download the whole film before the tap, so it plays without stopping
-  let file;
+  // Download the whole film before the tap, so it plays without stopping.
+  // Order: song (small), film, then the pictures further down the page
+  let file, filmStop;
   async function loadFilm(name, path) {
     file = path;
+    filmStop?.abort();
+    const { signal } = filmStop = new AbortController();
     try {
-      const reply = await fetch(file);
+      await music.saved;
+      const reply = await fetch(path, { signal });
       if (!reply.ok) throw 0;
       const url = URL.createObjectURL(await reply.blob());
       if (size === name && !film.getAttribute('src')) film.src = url;
     } catch {
-      if (size === name && !film.getAttribute('src')) film.src = file;
+      if (!signal.aborted && size === name && !film.getAttribute('src')) film.src = file;
     }
+    if (!signal.aborted) loadPictures();
   }
+  function loadPictures() { document.querySelectorAll('img[loading]').forEach(i => i.loading = 'eager'); }
 
   function showNames() { body.classList.add('named'); }
 
   function finish() {
+    loadPictures();
     showNames();
     music.loud(false);
     body.classList.add('done');
@@ -137,7 +161,7 @@
     music.unlock();
     film.muted = true;              // the film is silent, the song plays beside it
     label.textContent = 'OPENING…';
-    if (!film.getAttribute('src')) film.src = file;   // tapped early: stream it
+    if (!film.getAttribute('src')) { filmStop.abort(); film.src = file; }   // tapped early: stream it
     try { await film.play(); } catch { skip(); }
   }
 
